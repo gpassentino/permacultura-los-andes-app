@@ -16,18 +16,15 @@ jobs:
           node-version: 22
       - name: Build app
         run: npm ci && npm run build
-      - name: Build functions
-        run: npm ci && npm run build
-        working-directory: functions
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PERMACULTURA_LOS_ANDES }}
           channelId: live
           projectId: permacultura-los-andes
-      - name: Deploy functions + firestore rules
+      - name: Deploy firestore rules + indexes
         uses: w9jds/firebase-action@v14.10.1
         with:
-          args: deploy --only functions,firestore --project permacultura-los-andes
+          args: deploy --only firestore --project permacultura-los-andes
         env:
           GCP_SA_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_PERMACULTURA_LOS_ANDES }}
